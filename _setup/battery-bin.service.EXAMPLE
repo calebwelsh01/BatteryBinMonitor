@@ -1,0 +1,13 @@
+[Unit]
+Description=Battery Bin
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=staff
+WorkingDirectory=/home/staff/Projects/BatteryBinMonitor-MARKS-VERSION
+EnvironmentFile=/home/staff/Projects/BatteryBinMonitor-MARKS-VERSION/_battery_bin_config
+ExecStart=/home/staff/.local/bin/uv --camera 0 --camera2 2
+
+[Install]
+WantedBy=multi-user.target

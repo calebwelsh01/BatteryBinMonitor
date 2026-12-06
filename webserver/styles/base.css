@@ -1,0 +1,100 @@
+:root {
+    --bg: #0f1115;
+    --card: #171a21;
+    --border: #2a2e37;
+    --text: #e8e9ec;
+    --muted: #9aa0ab;
+    --accent: #5eead4;
+    --bad: #f87171;
+    color-scheme: dark;
+    font-family: system-ui, sans-serif;
+}
+
+img#logo {
+    border-radius: 8px;
+    max-width: 20%;
+    position: relative;
+}
+
+.image-container {
+  display: flex;
+  justify-content: center;
+}
+
+span#menu {
+    margin-top: 1ch;
+    margin-left: 2ch;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 24px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav {
+    color: white;
+    font-weight: bold;
+    background-color: rgb(32, 135, 3);
+    text-align:center;
+    border-top-left-radius: 10%;
+    border-bottom-left-radius: 10%;
+    border-top-right-radius: 10%;
+    border-bottom-right-radius: 10%;
+    margin-bottom: 10px;
+    max-width: 20%;
+}
+
+main {
+    width: min(900px, 100%);
+    background: #2e262a;
+    border: 1px solid #e1e7f0;
+    border-radius: 20px;
+    padding: clamp(20px, 5vw, 0px);
+    box-shadow: 0 16px 50px #1c315015;
+}
+
+main#dashboard {
+    background: #2e262a;
+}
+
+main#status {
+    background: #190c71;
+}
+
+main#help {
+    background: #485728;
+}
+
+h1 { 
+    margin: 0 0 8px; 
+    font-size: clamp(1.6rem, 1vw, 2.2rem);
+    text-align: center;
+}
+
+.intro, .message { color: #536179; }
+.current {
+    /* margin: 24px 0; */
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: #eef4ff;
+    border-left: 5px solid #3875e8;
+    /* display: inline-block; */
+    /* overflow-wrap: normal; */
+}

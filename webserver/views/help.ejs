@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+
+  <%- include('layout/head'); %>
+
+
+  <body>
+    <%- include('layout/navigate'); %>
+
+    <main id="<%= page_name %>">
+      <h1><%= title %></h1>
+
+      <p>The status page shows the progress of the two-camera capture and upload.</p>
+      <p>Use the physical toggle to start a run. The status page updates as the
+        application moves through each stage.</p>
+    </main>
+  </body>
+</html>

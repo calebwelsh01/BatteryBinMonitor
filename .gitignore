@@ -1,0 +1,15 @@
+.uploaded_state.json
+**/.env*
+**/_battery_bin_config*
+!_battery_bin_config.example
+**/node_modules
+NOTES.markc.md
+**/__pycache__
+_camera_capture/
+_camera_snaphots/
+_tmp/
+src/sandpit/
+src/battery_bin/_camera_snaphots/Battery-0.jpg
+src/battery_bin/_camera_snaphots/Battery-0.xml
+src/battery_bin/_camera_snaphots/Battery-1.jpg
+src/sandpit/openai_test.py

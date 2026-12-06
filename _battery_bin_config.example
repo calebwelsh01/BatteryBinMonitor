@@ -1,0 +1,27 @@
+###### DO NOT PUBLISH THIS FILE ######
+###### Copy this file as `_battery_bin_config` to same directory and update values
+######
+###### Note:
+######  Especially the following should be updated in order for the process to work:
+######      - SUPABASE_URL
+######      - SUPABASE_KEY
+######      - OPENAI_API_KEY
+
+DEMO_MODE=false # Run Status Page in demonstration mode
+
+## Supabase Configuration
+SUPABASE_URL=https://ewqdiqwhqwuhf.supabase.co
+SUPABASE_KEY=BhYmFzZSIsInJlZiI6InV5bXd2c
+
+## Raspberry Pi Configuration
+ACTIVATION_BUTTON_PIN=17    # Pin for triggering start of Battery Identification
+WEBSERVER_URL=http://127.0.0.1:3000 # Web server address running on Raspberry Pi
+SIMULATE_RPI_URL=http://127.0.0.1:8108 # Server that runs as a Simulated Raspberry Pi
+
+## Solenoid Configuration
+SOLENOID_ACTIVE_HIGH=true
+
+## OpenAI Configuration
+OPENAI_MODEL=gpt-4o-mini    # Model to use for OpenAI prompt
+OPENAI_TIMEOUT_S=30     # Timeout allowed before register no response from OpenAI
+OPENAI_API_KEY=wqdccqwonqw09
