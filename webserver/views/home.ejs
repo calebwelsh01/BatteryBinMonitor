@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!--<meta http-equiv="refresh" content="5">-->
+    <link rel="icon" type="image/png" href="/images/SL_primary_logo.jpg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BatteryBin Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+
+  </head>
+  <body>
+    <header>
+      <%- include('layout/navigate'); %>
+
+      <input id="search" type="text" placeholder="Filter by battery type..." />
+      <div id="status">Loading...</div>
+    </header>
+    <main id="<%= page_name %>">
+      <h1><%= title %></h1>
+      <div id="grid"></div>
+    </main>
+
+    <script>
+      let allRows = [];
+      const collapsedSections = new Set();
+
+      function rowDate(r) {
+        return new Date(r.captured_at || r.uploaded_at);
+      }
+
+      function dateKey(d) {
+        // Local calendar day, used to group and to sort sections.
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      function dateLabel(d) {
+        const today = new Date();
+        const yesterday = new Date();
+        yesterday.setDate(today.getDate() - 1);
+        if (dateKey(d) === dateKey(today)) return "Today";
+        if (dateKey(d) === dateKey(yesterday)) return "Yesterday";
+        return d.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+      }
+
+      function cardHtml(r) {
+        return `
+          <div class="card ${r.is_battery ? "" : "not-battery"}">
+            <img src="${r.photo_url}" alt="${r.photo_filename}" loading="lazy" />
+            <div class="card-body">
+              <p class="type">${r.is_battery ? r.battery_type : "Not a battery"}</p>
+              <p class="filename">${r.photo_filename}</p>
+              ${r.reasoning ? `<p class="reasoning">${r.reasoning}</p>` : ""}
+              <p class="timestamp">${rowDate(r).toLocaleString()}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      function toggleSection(key) {
+        if (collapsedSections.has(key)) {
+          collapsedSections.delete(key);
+        } else {
+          collapsedSections.add(key);
+        }
+        const el = document.querySelector(`.section[data-key="${key}"]`);
+        if (el) el.classList.toggle("collapsed");
+      }
+      window.toggleSection = toggleSection;
+
+      function render(rows) {
+        // console.log(`render: ${JSON.stringify(rows)}`)
+        const grid = document.getElementById("grid");
+        if (rows.length === 0) {
+          grid.innerHTML = `<div class="empty">No readings yet.</div>`;
+          return;
+        }
+
+        // Sort newest first.
+        const sorted = [...rows].sort((a, b) => rowDate(b) - rowDate(a));
+
+        // Group into date sections, preserving newest-first order.
+        const groups = [];
+        const groupsByKey = {};
+        for (const r of sorted) {
+          const key = dateKey(rowDate(r));
+          if (!groupsByKey[key]) {
+            groupsByKey[key] = { key, label: dateLabel(rowDate(r)), rows: [] };
+            groups.push(groupsByKey[key]);
+          }
+          groupsByKey[key].rows.push(r);
+          collapsedSections.add(key)
+        }
+
+        grid.innerHTML = groups.map(g => `
+          <div class="section ${collapsedSections.has(g.key) ? "collapsed" : ""}" data-key="${g.key}">
+            <div class="section-header" onclick="toggleSection('${g.key}')">
+              <div class="section-title">
+                <span class="chevron">▾</span>
+                ${g.label}
+                <span class="section-count">(${g.rows.length})</span>
+              </div>
+            </div>
+            <div class="section-grid">
+              ${g.rows.map(cardHtml).join("")}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      async function loadData() {
+        const status = document.getElementById("status");
+        status.textContent = "Loading...";
+
+        fetch("/api/battery/readings")
+        .then((response) => {
+          if (!response.ok) throw new Error("Could not load configuration");
+          // console.log(`RESPONSE: ${response.status}`)
+          return response.json();
+        })
+        .then((data) => {
+          // console.log(`DATA: ${JSON.stringify(data)}`)
+          if(data.hasOwnProperty("error")) {
+            if(data.error) status.textContent = `Error: ${data.data} · updated ${new Date().toLocaleTimeString()}`;
+            else throw new Error("Unknown error loading Supabase data!")
+          } else {
+            allRows = data.data
+            render(allRows)
+            status.textContent = `${allRows.length} reading${data.length === 1 ? "" : "s"} · updated ${new Date().toLocaleTimeString()}`;
+          }
+        })
+        .catch((error) => {
+          console.error(error);
+        });
+      }
+
+      document.getElementById("search").addEventListener("input", (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        const filtered = q
+          ? allRows.filter(r => (r.battery_type || "").toLowerCase().includes(q))
+          : allRows;
+        render(filtered);
+      });
+
+      loadData();
+      // Refresh automatically every 60 seconds so new syncs show up without a manual reload.
+      setInterval(loadData, 60000);
+    </script>
+
+  </body>
+</html>

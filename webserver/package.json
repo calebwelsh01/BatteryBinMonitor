@@ -1,0 +1,26 @@
+{
+  "name": "battery-bin-web-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:css": "node scripts/build-css.js",
+    "start": "npm run build:css && node --env-file=\"../_battery_bin_config\" batterybin_webserver.js",
+    "lint": "eslint src/js"
+  },
+  "bin": {
+    "pinctrl": "./bin/raspberry_pi_simulator/pinctrl.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.118.0",
+    "ejs": "^7.0.2",
+    "express": "^5.1.0",
+    "onoff": "^6.0.3",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "eslint": "^10.13.0"
+  },
+  "allowScripts": {
+    "epoll@4.0.2": true
+  }
+}

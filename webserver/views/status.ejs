@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <%- include('layout/head'); %>
+
+  <%- include('layout/navigate'); %>
+
+  <body>
+    <main id="<%= page_name %>">
+      <h1><%= title %></h1>
+      <section aria-label="Run cycle stages">
+        <div>
+          <ul id="stages-log" class="current" aria-label="Process progress"
+    role="log" aria-live="polite" aria-relevant="additions"></ul>
+        </div>
+      </section>
+      <button id="demo-button" style="display: none;">Run simulated test</button>
+      <div class="row">
+        <button id="reset-button">Clear History</button>
+      <div class="right-items">
+        <span id="drop_count"></span>
+        <span id="weight">Current Weight: 0</span>
+      </div>
+      </div>
+      <div id="connection">Connecting to the status server…</div>
+      </div>
+
+    </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/monitor_status.js" defer></script>
+  </body>
+</html>
